@@ -1,37 +1,38 @@
 
-# Droplet Microfluidics Calculator
-# Version 1.0
+# DROPLET MICROFLUIDICS CALCULATOR
+# Version 2.0
 
-def reynolds_number(rho, velocity, diameter, viscosity):
-    return (rho * velocity * diameter) / viscosity
+print("=" * 45)
+print("     DROPLET MICROFLUIDICS CALCULATOR")
+print("=" * 45)
 
+# User inputs
+rho = float(input("Enter density (kg/m3): "))
+velocity = float(input("Enter velocity (m/s): "))
+diameter = float(input("Enter characteristic diameter (m): "))
+viscosity = float(input("Enter continuous phase viscosity (Pa.s): "))
+surface_tension = float(input("Enter interfacial tension (N/m): "))
 
-def capillary_number(viscosity, velocity, surface_tension):
-    return (viscosity * velocity) / surface_tension
+q_disperse = float(input("Enter dispersed phase flow rate: "))
+q_continuous = float(input("Enter continuous phase flow rate: "))
 
+mu_disperse = float(input("Enter dispersed phase viscosity (Pa.s): "))
+mu_continuous = float(input("Enter continuous phase viscosity (Pa.s): "))
 
-def flow_rate_ratio(q_disperse, q_continuous):
-    return q_disperse / q_continuous
+# Calculations
+Re = (rho * velocity * diameter) / viscosity
+Ca = (viscosity * velocity) / surface_tension
 
+Q_ratio = q_disperse / q_continuous
+lambda_ratio = mu_disperse / mu_continuous
 
-def viscosity_ratio(mu_disperse, mu_continuous):
-    return mu_disperse / mu_continuous
+# Results
+print("\n========== CALCULATION RESULTS ==========")
 
+print(f"Reynolds Number (Re): {Re:.4f}")
+print(f"Capillary Number (Ca): {Ca:.6f}")
+print(f"Flow Rate Ratio: {Q_ratio:.4f}")
+print(f"Viscosity Ratio (Lambda): {lambda_ratio:.4f}")
 
-print("DROPLET MICROFLUIDICS CALCULATOR")
-
-# Example input values
-rho = 1000       # kg/m3
-velocity = 0.012 # m/s
-diameter = 0.0002 # m
-viscosity = 0.001 # Pa.s
-surface_tension = 0.008 # N/m
-
-Re = reynolds_number(rho, velocity, diameter, viscosity)
-Ca = capillary_number(viscosity, velocity, surface_tension)
-
-print("Reynolds Number:", Re)
-print("Capillary Number:", Ca)
-
-print("Flow Rate Ratio:", flow_rate_ratio(0.05, 0.1))
-print("Viscosity Ratio:", viscosity_ratio(0.001, 0.00134))
+print("=" * 45)
+print("Calculation completed successfully!")
